@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barnetrend, materialene</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Barnetrend, materialene"><meta property="og:description" content="Ni korte sider og seks spørsmål. Svar på Discord med tall og bokstav, som 1A 2B.">
+<meta property="og:image" content="https://tweeko-max.github.io/barnetrend-materialer/kort.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="900"><meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;background:#e9e7e1;color:#23302b;font:600 17px/1.4 system-ui,sans-serif}main{max-width:720px;margin:auto;display:grid;gap:10px}img{display:block;width:100%;aspect-ratio:2/3;background:#dddad2}a{margin:10px 16px 28px;padding:15px;text-align:center;color:#fff;background:#23302b;border-radius:10px;text-decoration:none}p{padding:40px 20px;text-align:center}</style></head>
+<body><main id="m"></main><noscript><p>Slå på JavaScript for å se sidene.</p></noscript>
+<script>
+const m=document.getElementById('m'),feil=()=>{m.innerHTML='<p>Lenken er ikke hel. Be om å få den tilsendt på nytt.</p>'};
+(async()=>{try{
+ const s=location.hash.slice(1);if(!s)return feil();
+ const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const hent=async(n,type)=>{const r=await fetch(n+'.bin');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))],{type}))};
+ const bilder=[...Array(9)].map((_,i)=>{const e=new Image;e.alt='Side '+(i+1)+' av 9';m.append(e);return e});
+ await Promise.all(bilder.map(async(e,i)=>{e.src=await hent(i+1,'image/jpeg')}));
+ const a=document.createElement('a');a.textContent='Last ned som PDF';a.download='barnetrend-materialer.pdf';a.href=await hent('alt','application/pdf');m.append(a);
+}catch(e){feil()}})()
+</script></body></html>
